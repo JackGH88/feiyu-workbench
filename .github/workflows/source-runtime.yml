@@ -1,0 +1,92 @@
+name: Validate Windows source runtime
+on:
+  workflow_dispatch:
+    inputs:
+      online:
+        description: Verify published runtime URLs using a fresh native bootstrap cache
+        type: boolean
+        default: false
+      candidate_run:
+        description: Reuse the runtime artifact from a previously verified build run
+        type: string
+        default: ''
+permissions:
+  contents: read
+  actions: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify PowerShell archive and failure handling
+        shell: powershell
+        run: python -m unittest discover -s tests -p test_native_runtime_bootstrap.py -v
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: inputs.candidate_run == ''
+        id: media-cache
+        with:
+          path: C:/feiyu-media
+          key: windows2022-ucrt-media-${{ hashFiles('packaging/source-runtime/build_windows_media.sh', 'packaging/macos/media-sources.json') }}
+      - uses: msys2/setup-msys2@ec48f7c5447b3140e2b088413ae3a55687bccb6e
+        if: inputs.candidate_run == '' && steps.media-cache.outputs.cache-hit != 'true'
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-nasm
+            mingw-w64-ucrt-x86_64-pkgconf
+            make diffutils tar curl xz patch
+      - name: Compile pinned media sources
+        if: inputs.candidate_run == '' && steps.media-cache.outputs.cache-hit != 'true'
+        shell: msys2 {0}
+        run: bash packaging/source-runtime/build_windows_media.sh /c/feiyu-media
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: inputs.candidate_run == '' && steps.media-cache.outputs.cache-hit != 'true'
+        with:
+          path: C:/feiyu-media
+          key: windows2022-ucrt-media-${{ hashFiles('packaging/source-runtime/build_windows_media.sh', 'packaging/macos/media-sources.json') }}
+      - name: Prepare native Python and wheels
+        if: inputs.candidate_run == ''
+        shell: powershell
+        run: python packaging/source-runtime/prepare_windows.py --media C:/feiyu-media --output C:/feiyu-inputs
+      - name: Build and verify relocation plus offline install
+        if: inputs.candidate_run == ''
+        shell: powershell
+        run: python scripts/build_source_runtime.py --inputs C:/feiyu-inputs/inputs.json --platform windows-x64 --output C:/feiyu-output
+      - name: Retrieve the selected immutable candidate
+        if: inputs.candidate_run != ''
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_RUN: ${{ inputs.candidate_run }}
+        run: |
+          if ($env:CANDIDATE_RUN -notmatch '^[0-9]+$') { throw 'Invalid candidate run ID' }
+          gh run download $env:CANDIDATE_RUN --repo $env:GITHUB_REPOSITORY --name windows-source-runtime --dir C:/feiyu-artifact
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate download failed' }
+          $archives = @(Get-ChildItem C:/feiyu-artifact -Recurse -Filter 'source-runtime-windows-x64-*.zip')
+          if ($archives.Count -ne 1) { throw 'Expected exactly one candidate' }
+          New-Item -ItemType Directory C:/feiyu-output | Out-Null
+          Copy-Item $archives[0].FullName C:/feiyu-output/
+          Copy-Item ([IO.Path]::ChangeExtension($archives[0].FullName, '.json')) C:/feiyu-output/
+      - name: Revalidate legacy candidate line endings
+        if: inputs.candidate_run != ''
+        shell: powershell
+        run: python packaging/source-runtime/normalize_candidate.py --bundle-dir C:/feiyu-output
+      - name: Verify native bootstrap and exported application
+        shell: powershell
+        run: |
+          $extra = @()
+          if ('${{ inputs.online }}' -eq 'true') { $extra += '--online' }
+          python packaging/source-runtime/verify_bundle.py --bundle-dir C:/feiyu-output @extra
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: windows-source-runtime
+          path: |
+            C:/feiyu-output/*
+            C:/feiyu-media/build.log
+          retention-days: 14
+          compression-level: 0
+          if-no-files-found: error

@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/ui-design-standard/apple-minimal.css"><link rel="stylesheet" href="/static/subscription.css">
+<title>微信支付离线验收</title><body style="padding:24px"><section id="accountContent" class="account-page"></section><dialog id="subscriptionModal"></dialog>
+<script>
+// Isolated fixture: every application fetch is intercepted; no platform requests.
+localStorage.setItem("accountTab.v1", "plans");
+window.calls=[]; window.owner='offline-account-a-' + (new URLSearchParams(location.search).get('run') || 'manual'); window.paymentStatus='created';
+window.failure=''; window.closeStatus='closed'; window.purchaseCount=0;
+window.showToast=m=>window.lastToast=m;
+window.realSetTimeout=window.setTimeout; window.realClearTimeout=window.clearTimeout;
+let now=Date.now(); Date.now=()=>now;
+let nextTimer=1; const timers=new Map();
+window.setTimeout=(fn,delay=0)=>{const id=nextTimer++;timers.set(id,{fn,at:now+delay});return id;};
+window.clearTimeout=id=>timers.delete(id);
+window.tick=async(ms)=>{now+=ms; const due=[...timers].filter(([id,t])=>t.at<=now); for(const [id,t] of due){timers.delete(id);t.fn();} for(let i=0;i<40;i++)await Promise.resolve();};
+window.fetch=async(url,init={})=>{
+ calls.push({url,method:init.method||'GET',body:init.body,headers:init.headers,at:now});
+ if (url.endsWith('/purchase')) purchaseCount++;
+ if ((url.endsWith('/query')||url.endsWith('/purchase')||url.endsWith('/close')) && failure) {
+   if(failure==='unauthorized_hold') return new Promise(resolve=>window.reply401=()=>resolve({ok:false,status:401,json:async()=>({detail:{code:'unauthorized'}})}));
+   if(failure==='timeout') return new Promise((resolve,reject)=>init.signal.addEventListener('abort',()=>reject(new Error('timeout'))));
+   throw new Error('offline');
+ }
+ if(url.endsWith('/close')) paymentStatus=closeStatus;
+ let data={loggedIn:true,mode:'live',phone:'138****0000',paymentOwner:owner,points:{available:99,frozen:2},subscription:{planName:'原套餐'},plans:{items:[{planId:'basic',name:'基础版',priceText:'69.90',points:699},{planId:'pro',name:'专业版',priceText:'99.00',points:990}]}};
+ const order={orderId:'SUB-OFFLINE',planId:'basic',planName:'基础版',status:paymentStatus,priceText:'69.90',points:699,payChannel:'wechat',expiresAt:(window.expiry || new Date(now+1800000).toISOString()),payment:{mode:'native',mock:false,status:'ready',codeUrl:'weixin://wxpay/bizpayurl?pr=OFFLINE',expiresAt:(window.expiry || new Date(now+1800000).toISOString())},qrImage:window.fixtureQr};
+ if(url.includes('/purchase') || /\/orders\/[^?]+/.test(url))data=order;
+ else if(url.includes('/orders?'))data={items:[order],page:1,pageCount:1,total:1};
+ else if(url.includes('/ledger?'))data={items:[],page:1,pageCount:1,total:0};
+ return {ok:true,status:200,json:async()=>data};
+};
+</script>
+<script src="/tests/fixtures/wechat-native-qr.js"></script><script src="/static/subscription.js"></script>
+</body></html>

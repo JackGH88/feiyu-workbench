@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const source = fs.readFileSync('static/plugin-host.js', 'utf8');
+const section = source.slice(source.indexOf('  let toastEl = null;'), source.indexOf('  function viewFor'));
+const calls = [];
+const box = { showToast: (...args) => calls.push(args), document: { createElement() { throw Error('Plugin toast must use the shared top layer'); } } };
+vm.createContext(box);
+vm.runInContext(section + '\ntoast("导入失败", "error");toast("导入成功", "success");toast("");', box);
+assert.deepEqual(calls, [['导入失败', 'error', 3600], ['导入成功', 'success', 3600]]);
+console.log('Plugin errors and success use the shared top-layer toast.');

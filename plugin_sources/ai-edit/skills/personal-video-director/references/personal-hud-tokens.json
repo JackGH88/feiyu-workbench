@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "profile": "jack-dark-tech-hud",
+  "version": "1.1",
+  "revision": "2026-09-07-review-preferences",
+  "purpose": "Personal default HUD tokens for talking-head AI and product explainers.",
+  "canvas": {
+    "width": 1920,
+    "height": 1080,
+    "safeInset": 72,
+    "grid": 8
+  },
+  "color": {
+    "background": "#020907",
+    "surface": "rgba(4, 18, 14, 0.82)",
+    "textPrimary": "#F5F7F2",
+    "textSecondary": "#B8C4BD",
+    "accent": "#D7FF1F",
+    "warning": "#FF6B5F"
+  },
+  "typography": {
+    "family": "Inter, PingFang SC, Noto Sans CJK SC, sans-serif",
+    "heroTitle": { "size": 88, "weight": 800, "required": true },
+    "sectionTitle": { "size": 88, "weight": 800, "required": true },
+    "body": { "size": 28, "weight": 600, "required": true },
+    "primaryControl": { "size": 40, "weight": 700, "required": true },
+    "nodeContent": { "size": 40, "weight": 700, "required": true },
+    "stepOrStatus": { "size": 40, "weight": 700, "required": true },
+    "conclusionKicker": { "size": 24, "weight": 800, "adjustableDefault": true },
+    "conclusionLine": { "size": 44, "weight": 800, "adjustableDefault": true },
+    "utilityLabel": { "size": 20, "weight": 700, "adjustableDefault": true },
+    "sceneLabel": { "size": 42, "weight": 800, "required": true },
+    "resultLine": { "size": 52, "weight": 800, "required": true }
+  },
+  "spacing": {
+    "unit": 8,
+    "moduleGap": 40,
+    "cardPadding": 24,
+    "iconTextGap": 16,
+    "titleToSupportGap": 20,
+    "sectionGap": 48,
+    "adjustableDefault": true
+  },
+  "shape": {
+    "semanticCardRadius": 20,
+    "ringStroke": 4,
+    "required": true
+  },
+  "composition": {
+    "sceneLabel": {
+      "left": 76,
+      "top": 118,
+      "reference": "S01 persistent label position",
+      "required": true
+    },
+    "sceneHeading": {
+      "alignsWithSceneLabel": true,
+      "centeredByDefault": false,
+      "required": true
+    },
+    "relationshipDiagram": {
+      "connections": "source-edge-to-target-edge-no-crossing",
+      "recalculateAfterNodeResize": true,
+      "required": true
+    },
+    "talkingHeadHud": {
+      "leftBackdrop": "one-full-height-left-dark-gradient",
+      "ordinaryTextBackground": "transparent",
+      "required": true
+    },
+    "pip": {
+      "renderOnlyWhenNeeded": true,
+      "position": "top-right",
+      "emptyPlaceholderForbidden": true,
+      "required": true
+    },
+    "recordingDemo": {
+      "recordingCoversCanvas": true,
+      "pipAboveRecording": true,
+      "conceptHudForbiddenByDefault": true,
+      "required": true
+    }
+  },
+  "motion": {
+    "semanticTrigger": "word-level-anchor",
+    "futureInformationOnSceneFirstFrame": "forbidden",
+    "keywordEmphasis": "single-scale-in-then-hold",
+    "openingKeyword": "scale-in-then-settle-to-persistent-label",
+    "progress": "start-at-zero-and-grow-with-spoken-stage",
+    "transitionBackdrop": "continuous-no-gap",
+    "required": true
+  },
+  "review": {
+    "fullFrameMobileReadability": true,
+    "sampleBeforeAndAfterEverySemanticAnchor": true,
+    "sampleBeforeAtAndAfterEverySceneCut": true,
+    "blockPreviewCompletionOnFailure": true,
+    "required": true
+  }
+}

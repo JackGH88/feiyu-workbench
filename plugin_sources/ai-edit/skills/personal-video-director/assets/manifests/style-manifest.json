@@ -1,0 +1,20 @@
+{
+  "personalHudProfile": "jack-dark-tech-hud",
+  "personalHudProfileVersion": "1.0",
+  "tokenSource": "references/personal-hud-tokens.json",
+  "approvedExceptions": [],
+  "stylePack": "dark-tech",
+  "presenterRules": {
+    "identityAndOpinion": "full-screen-left-hud",
+    "processAndDemo": "small-right-upper-pip"
+  },
+  "allowedAccents": ["--hud-accent", "--hud-alert"],
+  "registryPrimitives": [
+    {
+      "scene": "S01",
+      "need": "animated metric counter",
+      "component": "",
+      "keywordCue": ""
+    }
+  ]
+}

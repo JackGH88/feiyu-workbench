@@ -1,0 +1,10 @@
+:root[data-style-pack="proof-report"] {
+  --hud-ink: rgba(12, 17, 24, 0.52);
+  --hud-ink-fade: rgba(12, 17, 24, 0);
+  --hud-accent: #9ff06a;
+  --hud-text: #f5f7f2;
+  --hud-muted: rgba(245, 247, 242, 0.68);
+  --hud-alert: #ff7a66;
+  --positive: #9ff06a;
+  --negative: #ff7a66;
+}

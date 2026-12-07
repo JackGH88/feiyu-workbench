@@ -1,0 +1,45 @@
+<section class="scene scene--fullscreen-recording-pip" data-scene-mode="真实录屏演示">
+  <video
+    class="scene__recording"
+    data-track-index="0"
+    src="assets/materials/S00_recording_REC_take01.mp4"
+    muted
+    playsinline
+  ></video>
+  <video
+    class="scene__presenter-pip"
+    data-track-index="1"
+    src="assets/source/S00_talking-head_SRC_take01.mp4"
+    muted
+    playsinline
+  ></video>
+</section>
+
+<style>
+  .scene--fullscreen-recording-pip {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+
+  .scene--fullscreen-recording-pip .scene__recording {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .scene--fullscreen-recording-pip .scene__presenter-pip {
+    position: absolute;
+    top: 48px;
+    right: 48px;
+    width: 320px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    z-index: 1;
+  }
+</style>

@@ -1,0 +1,28 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const context={require,console,URL,URLSearchParams,FormData,setTimeout,clearTimeout,process};vm.createContext(context);
+vm.runInContext(fs.readFileSync('tests/test_digital_human_picker.cjs','utf8').replace(/main\(\)\.catch[\s\S]*$/,''),context);
+(async()=>{
+ const h=context.setup();await h.stage.show();await h.click({dataset:{open:'voice'}});
+ await h.resolveAsset({items:[{id:'shared',name:'Voice A'},{id:'second',name:'Voice B'}]});
+ const change=(i,value,commit=false)=>{const el={dataset:{voiceSpeed:String(i)},value:String(value),type:'number',hasAttribute:()=>true,setCustomValidity(v){this.error=v},style:{setProperty(){}},closest:()=>({querySelectorAll:()=>[el]})};h.events.get('root:'+(commit?'change':'input'))({target:el});return el;};
+ change(0,1.2);await h.click({dataset:{resource:'0'},hasAttribute:k=>k==='data-resource'});
+ assert.match(h.element('modalSummary').textContent,/1.20×/);
+ change(1,.8);await h.click({dataset:{resource:'1'},hasAttribute:k=>k==='data-resource'});
+ assert.match(h.element('modalSummary').textContent,/0.80×/);
+ await h.click({dataset:{provider:'minimax'}});await h.resolveAsset({items:[{id:'shared',name:'MiniMax A'}]});
+ await h.click({dataset:{resource:'0'},hasAttribute:k=>k==='data-resource'});
+ assert.match(h.element('modalSummary').textContent,/1.00×/);change(0,1.5);
+ await h.click({dataset:{provider:'heygen'}});assert.match(h.element('modalSummary').textContent,/0.80×/);
+ await h.click({dataset:{resource:'0'},hasAttribute:k=>k==='data-resource'});assert.match(h.element('modalSummary').textContent,/1.20×/);
+ const invalid=change(0,3);assert.ok(invalid.error);assert.equal(h.element('saveModal').disabled,true);change(0,3,true);
+ assert.match(h.element('modalSummary').textContent,/1.20×/);
+ await h.click({id:'saveModal'});
+ const saved=h.calls.find(x=>x.method==='PUT'&&x.path.endsWith('/draft')).body;
+ assert.equal(saved.voice.speed,1.2);assert.equal(saved.voiceSpeeds['["minimax","shared"]'],1.5);
+ await h.click({dataset:{open:'voice'}});assert.match(h.element('modalSummary').textContent,/1.20×/);
+ change(0,1.8,true);await h.click({id:'cancelModal'});await h.click({dataset:{open:'voice'}});assert.match(h.element('modalSummary').textContent,/1.80×/);
+ await h.stage.show();await h.click({dataset:{open:'voice'}});assert.match(h.element('modalSummary').textContent,/1.80×/);
+ const shared={...h.getState().draft.voiceSpeeds};h.owner.scriptId='new-script';h.setState({...h.getState(),draft:{...h.getState().draft,voice:null,voiceSpeeds:shared}});await h.stage.show();await h.click({dataset:{open:'voice'}});await h.click({dataset:{resource:'0'},hasAttribute:k=>k==='data-resource'});assert.match(h.element('modalSummary').textContent,/1.80×/);
+ await h.click({id:'saveModal'});await h.click({dataset:{open:'voice'}});assert.equal(h.getState().draft.voiceSpeeds['["minimax","shared"]'],1.5);
+ h.stage.hide();console.log('PASS voice speeds: independent platforms/voices, input validation, save/reopen, cancel');
+})().catch(e=>{console.error(e);process.exitCode=1});

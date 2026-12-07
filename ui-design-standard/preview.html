@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞鱼工作台 · 设计规范</title>
+<link rel="stylesheet" href="apple-minimal.css?v=20261103-workbench-standard">
+<style>
+/* 展示页只负责排版，组件外观由公共 CSS 提供。 */
+.preview-shell{max-width:1160px;margin:auto;padding:32px 24px 64px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px}
+.preview-head p{color:var(--am-muted);font-size:13px;line-height:1.7}
+.preview-nav{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 24px;font-size:13px;color:var(--am-muted)}
+.preview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.preview-section{scroll-margin-top:20px;min-width:0}
+.preview-wide{grid-column:1/-1}
+.preview-section h2{margin:0;font-size:16px}
+.preview-note{margin:0;color:var(--am-muted);font-size:12px;line-height:1.7}
+.preview-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.preview-colors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.preview-swatch{height:56px;border-radius:var(--am-radius-control);margin-bottom:8px}
+.preview-color strong,.preview-color code{display:block;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
+.preview-color code{color:var(--am-muted)}
+.preview-type{display:grid;gap:12px}
+.preview-type p{margin:0}
+.preview-example{padding:20px;background:var(--am-bg);border-radius:var(--am-radius-control)}
+.preview-example .am-module-header{background:var(--am-panel);border-radius:var(--am-radius-card);padding-bottom:18px}
+.preview-scroll{height:170px;padding:0 12px;background:var(--am-control);border-radius:var(--am-radius-control)}
+.preview-scroll p{padding:12px 0;margin:0;font-size:13px;border-bottom:1px solid var(--am-line-soft)}
+.preview-table-wrap{overflow:auto}
+.preview-dialog{width:min(520px,calc(100vw - 36px));max-height:calc(100dvh - 36px);padding:30px;border:0;border-radius:var(--am-radius-modal);background:var(--am-panel);color:var(--am-text);box-shadow:var(--am-shadow-modal)}
+.preview-dialog::backdrop{background:rgba(33,38,46,.24);backdrop-filter:blur(7px)}
+.preview-dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.preview-dialog header h2{margin:0;font-size:20px}
+.preview-dialog header button{width:34px;height:34px}
+.preview-dialog>p{margin:var(--am-modal-subtitle-gap) 0 24px;font-size:13px;color:var(--am-muted);line-height:1.6}
+.preview-dialog footer{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.preview-footer{margin-top:24px;font-size:12px;color:var(--am-muted);line-height:1.8}
+.am-toast[popover]{margin:0;right:auto;bottom:auto;overflow:visible}
+@media(max-width:700px){.preview-shell{padding:20px 16px 40px}.preview-grid{grid-template-columns:1fr}.preview-colors{grid-template-columns:repeat(2,minmax(0,1fr))}.preview-head{align-items:flex-start;flex-direction:column;gap:4px}}
+</style>
+<script src="../static/focus-policy.js" defer></script>
+</head>
+<body>
+<main class="preview-shell">
+<header class="preview-head"><div><h1 class="am-module-title">飞鱼工作台 · 设计规范</h1><p>浅灰底、白色面板、深色主操作。以当前工作台为准的组件与交互自检页。</p></div><span class="am-chip">2026.11.03 更新</span></header>
+<nav class="preview-nav" aria-label="规范章节"><a href="#colors">颜色</a><a href="#type">文字与布局</a><a href="#buttons">按钮</a><a href="#forms">表单</a><a href="#states">状态反馈</a><a href="#lists">列表与滚动</a><a href="#dialogs">弹窗</a></nav>
+<div class="preview-grid">
+<section id="colors" class="am-card preview-section preview-wide"><h2>颜色 · 克制的灰阶与语义色</h2><p class="preview-note">色块从公共 CSS token 读取，下面的值也是浏览器实际使用值。</p><div class="preview-colors" id="swatches"></div></section>
+<section id="type" class="am-card preview-section"><h2>文字层级</h2><div class="preview-type"><p class="am-module-title">工作概况</p><p class="am-module-subtitle">模块副标题 · 13px / 普通字重</p><p class="am-section-title">面板标题 · 基础组件</p><label class="am-field">表单标签 · 普通字重</label><p class="preview-note">中文优先使用苹方，保留系统字体回退。模块标题 20px / 28px，辅助信息弱化展示。</p></div></section>
+<section class="am-card preview-section"><h2>模块标题与留白</h2><div class="preview-example"><header class="am-module-header"><h3 class="am-module-title">内容采集</h3><p class="am-module-subtitle">从值得关注的内容里，找到下一个选题。</p></header></div><p class="preview-note">标题区上方 18px、左右 20px；≤640px 时顶部 14px。工作台外边距和栏间距为 15px。</p></section>
+<section id="buttons" class="am-card preview-section preview-wide"><h2>按钮 · 同组一致，密度有别</h2><div class="preview-row"><button class="am-primary-action">通用主操作</button><button class="am-secondary-action">通用次操作</button><button class="am-primary-action am-button-compact">紧凑主操作</button><button class="am-primary-action" disabled>暂不可用</button><button class="am-pill-button">胶囊操作</button><button class="am-icon-button" aria-label="添加示例">＋</button></div><p class="preview-note">通用按钮最低 44px；紧凑变体最低 40px，当前组合最终高度 42px。鼠标悬停查看变化，按 Tab 查看下划线与明暗焦点提示。</p></section>
+<section id="forms" class="am-card preview-section"><h2>表单 · 轻底色与清晰间距</h2><div class="am-form-stack"><label class="am-field">账号名称<input class="am-input" placeholder="输入一个示例名称" autocomplete="off"></label><label class="am-field">内容类型<select class="am-select"><option>口播视频</option><option>图文内容</option></select></label><label class="am-field">补充说明<textarea class="am-textarea" placeholder="点击这里检查焦点：保留光标，不出现描边或阴影。"></textarea></label></div><p class="preview-note">字段组间距 18px；标签与控件间距 7px。这里的输入仅用于预览，不会保存。</p></section>
+<section id="states" class="am-card preview-section"><h2>状态与操作反馈</h2><div class="preview-row"><span class="am-status is-success">已完成</span><span class="am-status is-loading">处理中</span><span class="am-status is-warning">待确认</span><span class="am-status is-error">处理失败</span></div><p class="preview-note">颜色传达状态，文字说明含义。点击下方按钮查看顶部反馈。</p><div class="preview-row"><button class="am-secondary-action" data-toast="success">成功提示</button><button class="am-secondary-action" data-toast="info">处理中提示</button><button class="am-secondary-action" data-toast="error">失败提示</button></div><div class="preview-example"><p class="preview-note">任务进度、错误原因和重试入口仍应留在任务区。Toast 用于即时反馈，不替代持久状态。</p></div></section>
+<section id="lists" class="am-card preview-section"><h2>列表与分页</h2><div class="preview-table-wrap"><table class="am-table"><thead><tr><th>内容</th><th>状态</th></tr></thead><tbody><tr><td>工作台使用介绍</td><td><span class="am-status is-success">已定稿</span></td></tr><tr><td>本周选题整理</td><td><span class="am-status is-info">写作中</span></td></tr><tr><td>新功能体验</td><td><span class="am-status is-warning">待评估</span></td></tr></tbody></table></div><nav class="am-pagination" aria-label="示例分页"><button class="am-page-button" disabled aria-label="上一页">‹</button><button class="am-page-button is-active" aria-current="page">1</button><button class="am-page-button" disabled aria-label="下一页">›</button></nav><p class="preview-note">单页示例。分页与滚动加载按业务选择，不要求所有列表都分页。</p></section>
+<section class="am-card preview-section"><h2>局部滚动 · 6px 细滚动条</h2><div class="am-scroll-region preview-scroll" tabindex="0" role="region" aria-label="可滚动示例列表"><p>01 · 保持透明轨道</p><p>02 · 滑块使用半透明灰色</p><p>03 · Firefox 与 WebKit 成对声明</p><p>04 · 仅用于真实溢出的局部区域</p><p>05 · 向下滚动查看完整内容</p><p>06 · 到达列表末尾</p></div><p class="preview-note">这是通用滚动样例；标题候选列表另有“滚动时显示、停止 500ms 后隐藏”的专用逻辑。</p></section>
+<section id="dialogs" class="am-card preview-section preview-wide"><h2>弹窗 · 无外边框，层级清楚</h2><div class="preview-row"><button class="am-primary-action" id="openDialog">打开示例弹窗</button><span class="preview-note">支持关闭按钮、取消和 Esc；关闭后焦点返回入口。</span></div><p class="preview-note">此处弹窗只展示样式与交互，不调用工作台业务。旧后台模板的 224px 侧栏和大标题不作为新模块标准。</p></section>
+</div>
+<footer class="preview-footer">组件样式直接复用 <a href="apple-minimal.css">apple-minimal.css</a> · 完整说明见 <a href="README.md">设计规范文档</a>。本页仅包含示例数据，不连接保存、生成或付费操作。</footer>
+</main>
+<dialog class="preview-dialog" id="demoDialog" aria-labelledby="dialogTitle"><header><h2 id="dialogTitle">新建示例内容</h2><button class="am-icon-button am-modal-dismiss" aria-label="关闭弹窗" data-close><svg class="am-modal-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><p>标题与副标题间距 8px，关闭按钮与标题垂直居中。</p><label class="am-field">示例标题<input class="am-input" placeholder="仅用于检查输入样式"></label><footer><button class="am-secondary-action" data-close>取消</button><button class="am-primary-action" id="confirmDemo">完成演示</button></footer></dialog>
+<div class="am-toast" id="demoToast" popover="manual" role="status" aria-live="polite"></div>
+<script>
+const tokens=[['页面背景','bg'],['白色面板','panel'],['弱底色','soft'],['输入底色','control'],['主文字 / 主操作','accent'],['次文字','muted'],['成功','green'],['失败','red']];
+const computed=getComputedStyle(document.documentElement);
+for(const [label,key] of tokens){const item=document.createElement('div');item.className='preview-color';const swatch=document.createElement('div');swatch.className='preview-swatch';swatch.style.background=`var(--am-${key})`;const title=document.createElement('strong');title.textContent=label;const code=document.createElement('code');code.textContent=`--am-${key} · ${computed.getPropertyValue('--am-'+key).trim()}`;item.append(swatch,title,code);document.querySelector('#swatches').append(item);}
+const dialog=document.querySelector('#demoDialog'),opener=document.querySelector('#openDialog'),toast=document.querySelector('#demoToast');let timer;
+function notify(kind){clearTimeout(timer);toast.className=`am-toast is-visible is-${kind}`;toast.textContent={success:'演示完成 · 未写入任何数据',info:'处理中 · 状态演示',error:'处理失败 · 示例提示'}[kind];toast.showPopover();timer=setTimeout(()=>{toast.hidePopover();toast.classList.remove('is-visible')},2600);}
+opener.addEventListener('click',()=>dialog.showModal());
+for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>opener.focus());
+document.querySelector('#confirmDemo').addEventListener('click',()=>{dialog.close();notify('success')});
+for(const button of document.querySelectorAll('[data-toast]'))button.addEventListener('click',()=>notify(button.dataset.toast));
+</script>
+</body></html>

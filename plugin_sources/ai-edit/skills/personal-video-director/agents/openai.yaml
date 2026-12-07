@@ -1,0 +1,6 @@
+interface:
+  display_name: "个人口播视频HUD"
+  short_description: "制作中文口播视频的逐词时间码 HUD 动效与审核预览"
+  default_prompt: "使用 $personal-video-director 为这段口播制作分镜、列出所需素材，并准备可审核的 HUD 动效预览。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,60 @@
+{
+  "id": "ai-edit",
+  "name": "AI 剪辑",
+  "version": "0.1.20",
+  "hostApiVersion": "1",
+  "hostApiMin": 1,
+  "hostApiMax": 1,
+  "packageFormat": 1,
+  "dataVersion": 1,
+  "description": "适用于已录制的口播原视频，通过 Codex / WorkBuddy 进行 AI 自动剪辑，成片自动回传工作台。",
+  "capabilities": [
+    "video-editing"
+  ],
+  "needsCredential": false,
+  "backend": "backend/plugin.py",
+  "scripts": [
+    "frontend/template.js",
+    "frontend/ai-edit.js"
+  ],
+  "styles": [
+    "frontend/ai-edit.css"
+  ],
+  "releaseNotes": "主剪辑按钮统一支持返回原对话、再次剪辑和重新填入指令，移除独立 Agent 窗口入口。 Skill 选择弹窗统一为数字人同款卡片布局。",
+  "include": [
+    "backend/plugin.py",
+    "backend/routes.py",
+    "backend/service.py",
+    "backend/skills.py",
+    "frontend/ai-edit.css",
+    "frontend/ai-edit.js",
+    "frontend/template.js",
+    "skills/personal-video-director/README.md",
+    "skills/personal-video-director/SKILL.md",
+    "skills/personal-video-director/agents/openai.yaml",
+    "skills/personal-video-director/assets/hud/hud-base.css",
+    "skills/personal-video-director/assets/manifests/style-manifest.json",
+    "skills/personal-video-director/assets/style-packs/architecture-map.css",
+    "skills/personal-video-director/assets/style-packs/clean-product.css",
+    "skills/personal-video-director/assets/style-packs/code-lab.css",
+    "skills/personal-video-director/assets/style-packs/dark-tech.css",
+    "skills/personal-video-director/assets/style-packs/demo-focus.css",
+    "skills/personal-video-director/assets/style-packs/proof-report.css",
+    "skills/personal-video-director/assets/style-packs/warm-human.css",
+    "skills/personal-video-director/assets/templates/fullscreen-recording-pip.html",
+    "skills/personal-video-director/assets/templates/talking-head-hud.html",
+    "skills/personal-video-director/references/asset-library-spec.md",
+    "skills/personal-video-director/references/feedback-log.md",
+    "skills/personal-video-director/references/iteration-preferences.md",
+    "skills/personal-video-director/references/personal-hud-profile.md",
+    "skills/personal-video-director/references/personal-hud-tokens.json",
+    "skills/personal-video-director/references/review-checklist.md",
+    "skills/personal-video-director/references/scene-contracts.md",
+    "skills/personal-video-director/references/storyboard-spec.md",
+    "skills/personal-video-director/references/style-routing.md",
+    "skills/personal-video-director/references/visual-motion-language.md",
+    "skills/personal-video-director/references/word-timing-spec.md",
+    "skills/video-workbench-return/SKILL.md",
+    "skills/video-workbench-return/scripts/return_video.py"
+  ]
+}

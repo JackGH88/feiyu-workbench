@@ -1,0 +1,8 @@
+:root[data-style-pack="dark-tech"] {
+  --hud-ink: rgba(3, 7, 5, 0.54);
+  --hud-ink-fade: rgba(3, 7, 5, 0);
+  --hud-accent: #d8ff3e;
+  --hud-text: #f3f1e9;
+  --hud-muted: rgba(243, 241, 233, 0.68);
+  --hud-alert: #ff765c;
+}

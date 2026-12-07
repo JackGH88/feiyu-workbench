@@ -1,0 +1,11 @@
+:root[data-style-pack="code-lab"] {
+  --hud-ink: rgba(8, 12, 17, 0.58);
+  --hud-ink-fade: rgba(8, 12, 17, 0);
+  --hud-accent: #7ee787;
+  --hud-text: #e6edf3;
+  --hud-muted: rgba(230, 237, 243, 0.66);
+  --hud-alert: #ff9b6e;
+  --code-surface: #101820;
+  --code-key: #79c0ff;
+  --code-string: #a5d6ff;
+}

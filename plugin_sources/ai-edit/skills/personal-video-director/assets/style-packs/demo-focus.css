@@ -1,0 +1,8 @@
+:root[data-style-pack="demo-focus"] {
+  --hud-ink: rgba(6, 10, 16, 0.38);
+  --hud-ink-fade: rgba(6, 10, 16, 0);
+  --hud-accent: #64d4ff;
+  --hud-text: #eff7ff;
+  --hud-muted: rgba(239, 247, 255, 0.68);
+  --hud-alert: #ffad5a;
+}

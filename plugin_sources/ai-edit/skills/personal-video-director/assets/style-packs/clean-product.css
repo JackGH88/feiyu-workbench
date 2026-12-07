@@ -1,0 +1,8 @@
+:root[data-style-pack="clean-product"] {
+  --hud-ink: rgba(246, 248, 250, 0.76);
+  --hud-ink-fade: rgba(246, 248, 250, 0);
+  --hud-accent: #2457f5;
+  --hud-text: #142033;
+  --hud-muted: rgba(20, 32, 51, 0.66);
+  --hud-alert: #db5b37;
+}

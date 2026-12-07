@@ -1,0 +1,13 @@
+:root[data-style-pack="architecture-map"] {
+  --hud-ink: rgba(6, 13, 19, 0.55);
+  --hud-ink-strong: rgba(6, 13, 19, 0.78);
+  --hud-ink-fade: rgba(6, 13, 19, 0);
+  --hud-accent: #70e5ff;
+  --hud-text: #effaff;
+  --hud-muted: rgba(239, 250, 255, 0.68);
+  --hud-alert: #ffb86c;
+  --hud-success: #d8ff3e;
+  --hud-button-ink: #06131a;
+  --node-surface: rgba(18, 43, 55, 0.86);
+  --flow-line: #70e5ff;
+}

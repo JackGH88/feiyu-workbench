@@ -1,0 +1,7 @@
+/* Only packaged WKWebView receives this stylesheet. The shared sidebar's
+   existing inner padding keeps its logo below the 28px native drag strip;
+   moving the entire sidebar would misalign it with the main content. */
+.account-sidebar {
+  margin-top: 0;
+  top: var(--workspace-gap);
+}

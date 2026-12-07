@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Local runtime output and private user data
+downloads/
+logs/
+workspace/
+
+# Browser / tool caches and temporary worktrees
+.cache/
+playwright-report/
+.worktrees/
+
+# Agent design/report files are backed up; live service state is not.
+/.superpowers/brainstorm/.last-token
+/.superpowers/brainstorm/.last-port
+/.superpowers/brainstorm/*/state/
+
+# Independent public-release repository and private publishing state
+/.public-source/
