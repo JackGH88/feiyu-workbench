@@ -1,6 +1,6 @@
 # 飞鱼工作台
 
-![飞鱼标志](static/images/feiyu-logo.png)
+<img src="static/images/feiyu-logo.png" width="96" height="96" alt="飞鱼工作台 F 标志">
 
 飞鱼工作台用于本机短视频选题、脚本、素材和剪辑管理。可在「模型配置」中接入自己的服务账号。数字人和配音可分别选择服务商。
 
