@@ -27,7 +27,7 @@
   }
   const head=document.getElementById('accountPopoverHead');if(head)head.textContent='本机独立版 · 无需平台登录';
   document.getElementById('accountSubscriptionButton')?.remove();
-  document.getElementById('workbenchVersionLabel').textContent='飞鱼工作台 1.0.0';
+  document.getElementById('workbenchVersionLabel').textContent='飞鱼工作台 1.0.1';
   document.getElementById('workbenchUpdateButton').onclick=()=>{document.getElementById('accountPopover')?.hidePopover();alert('飞鱼工作台 · 开源独立版');};
   document.getElementById('providerSettingsButton').addEventListener('click',()=>document.getElementById('accountPopover')?.hidePopover());
 })();
